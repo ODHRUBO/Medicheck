@@ -1,0 +1,624 @@
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T01  (Cardiac_Emergency_ACS)
+Timestamp : 2026-12-05 13:06
+Patient   : Rahim_Uddin | Age: 58 | Sex: M | Pregnant: N
+Timeline  : Duration < 24 hours | Onset: sudden
+Risk Hx   : cardiac, smoker, hypertension
+Positives : chest_pain, breath_short, sweating, nausea, dizziness
+--------------------------------------------------------------------------
+TRIAGE LEVEL 1 -> LEVEL 1: IMMEDIATE EMERGENCY
+ACTION       -> Call emergency services or go to nearest Hospital ER immediately.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] Chest pain with shortness of breath, cold sweats, or dizziness -> CALL ER NOW.
+  [!] Chest pain at age >= 45 -> Immediate ECG/Troponin evaluation in ER.
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  [*] CARDIAC/BP ALERT: Avoid oral decongestants (pseudoephedrine/phenylephrine).
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Possible Heart Emergency (ACS) [ACS] - Score: 99% (HIGH)
+     Category : cardiac | Base Acuity: emergency
+     Matched  : chest_pain(req), breath_short(maj), sweating(maj), dizziness(maj), nausea(maj)
+     Missing  : 
+     Modifiers: Age>=45 (+10); Cardiac Hx (+12); Smoker (+6); HTN/DM (+5); Sudden onset (+6)
+     Workup   : Call emergency services NOW. Needs immediate 12-lead ECG and serum Troponin.
+     Guidance : Stop exertion, sit upright/rest, call ER immediately. Do not drive yourself.
+     Caution  : Do not ignore chest pressure as simple indigestion when sweating or dyspnea exists.
+
+Excluded differentials (gate/threshold not met): 31
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T02  (Bacterial_Meningitis_Emergency)
+Timestamp : 2026-12-05 13:06
+Patient   : Nadia_Islam | Age: 19 | Sex: F | Pregnant: N
+Timeline  : Duration < 24 hours | Onset: sudden
+Risk Hx   : 
+Positives : high_fever, fever, stiff_neck, severe_headache, headache, eye_pain, vomiting, confusion
+--------------------------------------------------------------------------
+TRIAGE LEVEL 1 -> LEVEL 1: IMMEDIATE EMERGENCY
+ACTION       -> Call emergency services or go to nearest Hospital ER immediately.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] Fever/severe headache with stiff neck -> Possible meningitis, GO TO ER NOW.
+  [!] Confusion/altered alertness with acute illness -> Medical emergency, GO TO ER NOW.
+  [!] High fever with rash/eye pain/chills/dyspnea -> Urgent CBC/NS1/Malaria test (24h).
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Meningitis (Medical Emergency) [MEN] - Score: 93% (HIGH)
+     Category : neuro | Base Acuity: emergency
+     Matched  : stiff_neck(req), high_fever(req), severe_headache(maj), confusion(maj), eye_pain(maj), vomiting(maj), headache, fever
+     Missing  : 
+     Modifiers: 
+     Workup   : EMERGENCY hospital evaluation: urgent blood cultures, CT/lumbar puncture.
+     Guidance : Go to emergency hospital immediately. Rapid IV antibiotics save lives.
+     Caution  : Do not delay hospital care for outpatient painkillers.
+
+Excluded differentials (gate/threshold not met): 30
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T03  (Severe_Dengue_Warning_Signs)
+Timestamp : 2026-12-05 13:06
+Patient   : Tanvir_Hasan | Age: 26 | Sex: M | Pregnant: N
+Timeline  : Duration 4-14 days | Onset: gradual
+Risk Hx   : travel_endemic
+Positives : high_fever, fever, eye_pain, joint_pain, body_ache, rash, bleeding, abdominal_pain, vomiting
+--------------------------------------------------------------------------
+TRIAGE LEVEL 1 -> LEVEL 1: IMMEDIATE EMERGENCY
+ACTION       -> Call emergency services or go to nearest Hospital ER immediately.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] Unusual bleeding with fever/jaundice -> Severe dengue/bleeding emergency, ER NOW.
+  [!] High fever with rash/eye pain/chills/dyspnea -> Urgent CBC/NS1/Malaria test (24h).
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  [*] NSAID WARNING: Avoid Aspirin, Ibuprofen, Diclofenac until Dengue is ruled out.
+  [*] GASTRIC SAFETY: Avoid NSAID painkillers (ibuprofen/aspirin) that worsen GI bleeding.
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Severe Dengue (Warning Signs) [DNGW] - Score: 97% (HIGH)
+     Category : infectious | Base Acuity: emergency
+     Matched  : high_fever(req), bleeding(maj), abdominal_pain(maj), vomiting(maj), eye_pain(maj), rash(maj), joint_pain, fever
+     Missing  : 
+     Modifiers: Endemic/Travel (+8)
+     Workup   : Immediate CBC (platelets & hematocrit), NS1/IgM, liver panel, BP monitoring.
+     Guidance : Go to hospital immediately for IV fluid monitoring and platelet tracking.
+     Caution  : AVOID aspirin, ibuprofen, diclofenac, and all NSAIDs (severe bleeding risk).
+
+  2. Dengue Fever (Classic) [DENG] - Score: 89% (HIGH)
+     Category : infectious | Base Acuity: urgent
+     Matched  : high_fever(req), eye_pain(maj), joint_pain(maj), rash(maj), body_ache(maj), vomiting, fever
+     Missing  : headache(maj)
+     Modifiers: Endemic/Travel (+8)
+     Workup   : Dengue NS1 antigen (days 1-5) or IgM, plus daily CBC platelet check.
+     Guidance : Hydrate aggressively with ORS/fluids and monitor for abdominal pain or bleeding.
+     Caution  : DO NOT take aspirin, ibuprofen, or NSAIDs; use paracetamol only as advised.
+
+  3. Chikungunya [CHIK] - Score: 73% (MODERATE)
+     Category : infectious | Base Acuity: clinic
+     Matched  : joint_pain(req), high_fever(req), rash(maj), body_ache(maj), fever
+     Missing  : headache(maj)
+     Modifiers: 
+     Workup   : Chikungunya IgM/PCR plus dengue exclusion test (NS1/platelets).
+     Guidance : Rest, maintain fluids, and consult doctor for safe joint pain relief.
+     Caution  : Avoid NSAIDs until dengue fever is definitively ruled out.
+
+Excluded differentials (gate/threshold not met): 25
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T04  (Pulmonary_Tuberculosis)
+Timestamp : 2026-12-05 13:06
+Patient   : Karim_Mia | Age: 42 | Sex: M | Pregnant: N
+Timeline  : Duration > 14 days | Onset: gradual
+Risk Hx   : smoker
+Positives : cough, phlegm, hemoptysis, weight_loss, night_sweats, fever, appetite_loss, fatigue
+--------------------------------------------------------------------------
+TRIAGE LEVEL 2 -> LEVEL 2: URGENT CARE (WITHIN 24H)
+ACTION       -> See a physician / urgent care clinic within 24 hours for exam & tests.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] Coughing up blood -> Urgent TB sputum test and Chest X-ray within 24h.
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Pulmonary Tuberculosis (TB) [TB] - Score: 99% (HIGH)
+     Category : respiratory | Base Acuity: urgent
+     Matched  : cough(req), hemoptysis(maj), weight_loss(maj), night_sweats(maj), phlegm(maj), fever(maj), appetite_loss, fatigue
+     Missing  : 
+     Modifiers: Duration>14d (+14)
+     Workup   : Sputum AFB smear / GeneXpert MTB-RIF test and Chest X-ray.
+     Guidance : Cough >= 2 weeks needs TB testing; wear mask and follow full DOTS regimen.
+     Caution  : Never take partial short-course antibiotics; incomplete therapy causes resistance.
+
+  2. Acute Bronchitis [BRON] - Score: 62% (MODERATE)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : cough(req), phlegm(req), fatigue(maj), fever
+     Missing  : wheezing(maj), chest_pain(maj)
+     Modifiers: 
+     Workup   : Lung auscultation; Chest X-ray only if high fever or hypoxia suspected.
+     Guidance : Warm fluids, steam, avoid smoke; see doctor if cough persists over 3 weeks.
+     Caution  : Most acute bronchitis is viral; avoid unnecessary antibiotics.
+
+  3. Pneumonia [PNEU] - Score: 58% (MODERATE)
+     Category : respiratory | Base Acuity: urgent
+     Matched  : cough(req), phlegm(maj), hemoptysis(maj), fever, fatigue
+     Missing  : high_fever(maj), breath_short(maj), chest_pain(maj), chills(maj)
+     Modifiers: Smoker (+6)
+     Workup   : Urgent doctor visit: Chest X-ray, pulse oximetry (SpO2), CBC, sputum check.
+     Guidance : Seek care within 24 hours; rest, stay hydrated, monitor breathing rate.
+     Caution  : Do not suppress productive cough heavily without physician review.
+
+Excluded differentials (gate/threshold not met): 27
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T05  (Malaria_Endemic)
+Timestamp : 2026-12-05 13:06
+Patient   : Sajib_Ahmed | Age: 31 | Sex: M | Pregnant: N
+Timeline  : Duration 1-3 days | Onset: sudden
+Risk Hx   : travel_endemic
+Positives : high_fever, fever, chills, sweating, headache, body_ache, nausea, fatigue
+--------------------------------------------------------------------------
+TRIAGE LEVEL 2 -> LEVEL 2: URGENT CARE (WITHIN 24H)
+ACTION       -> See a physician / urgent care clinic within 24 hours for exam & tests.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] High fever with rash/eye pain/chills/dyspnea -> Urgent CBC/NS1/Malaria test (24h).
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Malaria [MAL] - Score: 99% (HIGH)
+     Category : infectious | Base Acuity: urgent
+     Matched  : chills(req), high_fever(req), sweating(maj), headache(maj), body_ache(maj), nausea(maj), fatigue, fever
+     Missing  : 
+     Modifiers: Endemic/Travel (+10)
+     Workup   : Urgent peripheral blood smear (thick/thin film) and Malaria RDT.
+     Guidance : Get tested immediately; requires weight-based prescription anti-malarials.
+     Caution  : Do not self-medicate incomplete anti-malarial doses.
+
+  2. Influenza (Seasonal Flu) [FLU] - Score: 79% (HIGH)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : high_fever(req), body_ache(req), chills(maj), headache(maj), fatigue(maj), fever
+     Missing  : cough(maj)
+     Modifiers: Sudden onset (+6)
+     Workup   : Clinical flu assessment; rapid influenza test if high-risk.
+     Guidance : Rest, fluids, paracetamol; antivirals work best within 48h for high-risk groups.
+     Caution  : Avoid aspirin in children/adolescents with viral fever.
+
+  3. COVID-19 [COV] - Score: 38% (LOW)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : fever(maj), fatigue(maj), body_ache(maj), headache
+     Missing  : smell_loss(maj), cough(maj), sore_throat(maj), breath_short(maj)
+     Modifiers: 
+     Workup   : Rapid Antigen or RT-PCR swab; check oxygen saturation (SpO2) regularly.
+     Guidance : Isolate, rest, hydrate, and seek urgent care if SpO2 drops or breathing worsens.
+     Caution  : Avoid unverified steroids in mild early illness unless doctor prescribes.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T06  (COVID19_Anosmia)
+Timestamp : 2026-12-05 13:06
+Patient   : Farhana_Akter | Age: 35 | Sex: F | Pregnant: N
+Timeline  : Duration 1-3 days | Onset: gradual
+Risk Hx   : 
+Positives : fever, cough, smell_loss, fatigue, body_ache, sore_throat, headache
+--------------------------------------------------------------------------
+TRIAGE LEVEL 3 -> LEVEL 3: ROUTINE CLINIC (2-3 DAYS)
+ACTION       -> Schedule an outpatient clinic visit within 2-3 days if symptoms persist.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  (None triggered)
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. COVID-19 [COV] - Score: 76% (HIGH)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : smell_loss(maj), fever(maj), cough(maj), fatigue(maj), body_ache(maj), sore_throat(maj), headache
+     Missing  : breath_short(maj)
+     Modifiers: 
+     Workup   : Rapid Antigen or RT-PCR swab; check oxygen saturation (SpO2) regularly.
+     Guidance : Isolate, rest, hydrate, and seek urgent care if SpO2 drops or breathing worsens.
+     Caution  : Avoid unverified steroids in mild early illness unless doctor prescribes.
+
+  2. Influenza (Seasonal Flu) [FLU] - Score: 65% (MODERATE)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : body_ache(req), headache(maj), fatigue(maj), cough(maj), sore_throat, fever
+     Missing  : high_fever(req), chills(maj)
+     Modifiers: 
+     Workup   : Clinical flu assessment; rapid influenza test if high-risk.
+     Guidance : Rest, fluids, paracetamol; antivirals work best within 48h for high-risk groups.
+     Caution  : Avoid aspirin in children/adolescents with viral fever.
+
+  3. Tonsillitis / Pharyngitis [TONS] - Score: 64% (MODERATE)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : sore_throat(req), fever(maj), headache, fatigue, body_ache
+     Missing  : high_fever(maj), appetite_loss(maj)
+     Modifiers: 
+     Workup   : Throat exam and rapid strep test / throat swab if exudates or high fever.
+     Guidance : Warm salt-water gargle, soft hydration, see doctor to confirm bacterial vs viral.
+     Caution  : Complete full antibiotic course if strep positive; avoid aspirin in youths.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T07  (Pyelonephritis_vs_UTI)
+Timestamp : 2026-12-05 13:06
+Patient   : Rina_Begum | Age: 29 | Sex: F | Pregnant: N
+Timeline  : Duration 1-3 days | Onset: sudden
+Risk Hx   : 
+Positives : fever, high_fever, flank_pain, urine_burning, urine_frequent, chills, nausea, vomiting
+--------------------------------------------------------------------------
+TRIAGE LEVEL 2 -> LEVEL 2: URGENT CARE (WITHIN 24H)
+ACTION       -> See a physician / urgent care clinic within 24 hours for exam & tests.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] High fever with rash/eye pain/chills/dyspnea -> Urgent CBC/NS1/Malaria test (24h).
+  [!] Flank pain with fever/burning urination -> Possible pyelonephritis, urgent care (24h).
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Pyelonephritis (Kidney Infection) [PYEL] - Score: 93% (HIGH)
+     Category : urology | Base Acuity: urgent
+     Matched  : flank_pain(req), fever(req), high_fever(maj), urine_burning(maj), chills(maj), nausea(maj), vomiting(maj), urine_frequent
+     Missing  : 
+     Modifiers: 
+     Workup   : Urgent urinalysis, urine culture, CBC, and renal ultrasound if severe.
+     Guidance : See a doctor within 24 hours for targeted antibiotic therapy and fluids.
+     Caution  : Avoid NSAIDs (ibuprofen) when dehydrated or kidney involvement is suspected.
+
+  2. Urinary Tract Infection (UTI) [UTI] - Score: 67% (MODERATE)
+     Category : urology | Base Acuity: clinic
+     Matched  : urine_burning(req), urine_frequent(req), fever, nausea
+     Missing  : abdominal_pain(maj), dark_urine(maj)
+     Modifiers: 
+     Workup   : Urinalysis (dipstick/microscopy) and urine culture before antibiotics.
+     Guidance : Drink plenty of water and visit clinic for targeted antibiotic prescription.
+     Caution  : Urgent review needed if pregnant, male, or if fever/flank pain develops.
+
+  3. Malaria [MAL] - Score: 56% (MODERATE)
+     Category : infectious | Base Acuity: urgent
+     Matched  : chills(req), high_fever(req), nausea(maj), vomiting, fever
+     Missing  : sweating(maj), headache(maj), body_ache(maj)
+     Modifiers: 
+     Workup   : Urgent peripheral blood smear (thick/thin film) and Malaria RDT.
+     Guidance : Get tested immediately; requires weight-based prescription anti-malarials.
+     Caution  : Do not self-medicate incomplete anti-malarial doses.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T08  (Allergic_Rhinitis_Afebrile)
+Timestamp : 2026-12-05 13:06
+Patient   : Tariq_Mahmud | Age: 24 | Sex: M | Pregnant: N
+Timeline  : Duration > 14 days | Onset: gradual
+Risk Hx   : 
+Positives : sneezing, runny_nose, red_eyes, headache
+--------------------------------------------------------------------------
+TRIAGE LEVEL 4 -> LEVEL 4: SELF-CARE & MONITORING
+ACTION       -> Rest, hydrate, monitor closely; seek urgent care if any red-flag sign appears.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  (None triggered)
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Allergic Rhinitis [ARHN] - Score: 98% (HIGH)
+     Category : allergic | Base Acuity: selfcare
+     Matched  : sneezing(req), runny_nose(req), red_eyes(req), headache(maj)
+     Missing  : 
+     Modifiers: Chronic/recurrent (+10)
+     Workup   : Clinical allergy history; allergen avoidance trial.
+     Guidance : Reduce dust/pollen exposure, saline spray; ask clinician about antihistamines.
+     Caution  : Avoid sedating antihistamines before driving or operating machinery.
+
+  2. Conjunctivitis (Pink Eye) [CONJ] - Score: 73% (MODERATE)
+     Category : neuro_eye | Base Acuity: selfcare
+     Matched  : red_eyes(req), runny_nose(maj), headache
+     Missing  : eye_pain(maj)
+     Modifiers: 
+     Workup   : External eye exam; rule out corneal ulcer if severe pain or blurred vision.
+     Guidance : Do not rub eyes, wash hands often, avoid sharing towels, discard old eye makeup.
+     Caution  : NEVER use steroid eye drops without an ophthalmologist exam.
+
+  3. Common Cold (Viral URI) [COLD] - Score: 44% (LOW)
+     Category : respiratory | Base Acuity: selfcare
+     Matched  : runny_nose(req), sneezing(req), headache
+     Missing  : sore_throat(maj), cough(maj)
+     Modifiers: Duration>14d (-12)
+     Workup   : No routine lab tests needed; self-limiting viral upper respiratory illness.
+     Guidance : Rest, warm fluids, saline nasal rinse, honey/lozenges; clears in 7-10 days.
+     Caution  : Antibiotics do NOT cure viral colds; caution with decongestants in hypertension.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T09a  (Pregnancy_Obstetric_RedFlag)
+Timestamp : 2026-12-05 13:06
+Patient   : Sumaiya_Khan | Age: 27 | Sex: F | Pregnant: Y
+Timeline  : Duration 1-3 days | Onset: sudden
+Risk Hx   : 
+Positives : high_fever, fever, abdominal_pain, urine_burning, nausea
+--------------------------------------------------------------------------
+TRIAGE LEVEL 1 -> LEVEL 1: IMMEDIATE EMERGENCY
+ACTION       -> Call emergency services or go to nearest Hospital ER immediately.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] PREGNANCY EMERGENCY: Fever, abdominal pain, severe headache, or bleeding -> Urgent OB/ER.
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  [*] GASTRIC SAFETY: Avoid NSAID painkillers (ibuprofen/aspirin) that worsen GI bleeding.
+  [*] PREGNANCY ALERT: Consult OB/GYN before taking ANY OTC, antibiotic, or herbal medicine.
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Urinary Tract Infection (UTI) [UTI] - Score: 67% (MODERATE)
+     Category : urology | Base Acuity: clinic
+     Matched  : urine_burning(req), abdominal_pain(maj), fever, nausea
+     Missing  : urine_frequent(req), dark_urine(maj)
+     Modifiers: Pregnancy (+6)
+     Workup   : Urinalysis (dipstick/microscopy) and urine culture before antibiotics.
+     Guidance : Drink plenty of water and visit clinic for targeted antibiotic prescription.
+     Caution  : Urgent review needed if pregnant, male, or if fever/flank pain develops.
+
+  2. Typhoid Fever [TYPH] - Score: 44% (LOW)
+     Category : infectious | Base Acuity: urgent
+     Matched  : fever(req), abdominal_pain(maj), high_fever(maj)
+     Missing  : headache(maj), appetite_loss(maj), diarrhea(maj)
+     Modifiers: 
+     Workup   : Blood culture (week 1), Typhidot/Widal review, CBC.
+     Guidance : Consult a physician for culture-guided antibiotics and safe hydration.
+     Caution  : Avoid unprescribed leftover antibiotics which mask blood cultures.
+
+Excluded differentials (gate/threshold not met): 29
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T09b  (Pediatric_Tonsillitis_Safety)
+Timestamp : 2026-12-05 13:06
+Patient   : Arman_Ali | Age: 12 | Sex: M | Pregnant: N
+Timeline  : Duration 1-3 days | Onset: gradual
+Risk Hx   : 
+Positives : fever, sore_throat, appetite_loss, headache, body_ache, fatigue
+--------------------------------------------------------------------------
+TRIAGE LEVEL 3 -> LEVEL 3: ROUTINE CLINIC (2-3 DAYS)
+ACTION       -> Schedule an outpatient clinic visit within 2-3 days if symptoms persist.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  (None triggered)
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  [*] PEDIATRIC ALERT: NEVER give Aspirin to patients under 18 with fever (Reye risk).
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Tonsillitis / Pharyngitis [TONS] - Score: 77% (HIGH)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : sore_throat(req), fever(maj), appetite_loss(maj), headache, fatigue, body_ache
+     Missing  : high_fever(maj)
+     Modifiers: 
+     Workup   : Throat exam and rapid strep test / throat swab if exudates or high fever.
+     Guidance : Warm salt-water gargle, soft hydration, see doctor to confirm bacterial vs viral.
+     Caution  : Complete full antibiotic course if strep positive; avoid aspirin in youths.
+
+  2. Influenza (Seasonal Flu) [FLU] - Score: 62% (MODERATE)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : body_ache(req), headache(maj), fatigue(maj), sore_throat, fever, appetite_loss
+     Missing  : high_fever(req), chills(maj), cough(maj)
+     Modifiers: 
+     Workup   : Clinical flu assessment; rapid influenza test if high-risk.
+     Guidance : Rest, fluids, paracetamol; antivirals work best within 48h for high-risk groups.
+     Caution  : Avoid aspirin in children/adolescents with viral fever.
+
+  3. COVID-19 [COV] - Score: 52% (MODERATE)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : fever(maj), fatigue(maj), body_ache(maj), sore_throat(maj), headache, appetite_loss
+     Missing  : smell_loss(maj), cough(maj), breath_short(maj)
+     Modifiers: 
+     Workup   : Rapid Antigen or RT-PCR swab; check oxygen saturation (SpO2) regularly.
+     Guidance : Isolate, rest, hydrate, and seek urgent care if SpO2 drops or breathing worsens.
+     Caution  : Avoid unverified steroids in mild early illness unless doctor prescribes.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T10  (Nonspecific_Febrile_Gate)
+Timestamp : 2026-12-05 13:06
+Patient   : Samira_Roy | Age: 28 | Sex: F | Pregnant: N
+Timeline  : Duration < 24 hours | Onset: gradual
+Risk Hx   : 
+Positives : fever, headache, fatigue, body_ache
+--------------------------------------------------------------------------
+TRIAGE LEVEL 3 -> LEVEL 3: ROUTINE CLINIC (2-3 DAYS)
+ACTION       -> Schedule an outpatient clinic visit within 2-3 days if symptoms persist.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  (None triggered)
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Influenza (Seasonal Flu) [FLU] - Score: 46% (LOW)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : body_ache(req), headache(maj), fatigue(maj), fever
+     Missing  : high_fever(req), chills(maj), cough(maj)
+     Modifiers: 
+     Workup   : Clinical flu assessment; rapid influenza test if high-risk.
+     Guidance : Rest, fluids, paracetamol; antivirals work best within 48h for high-risk groups.
+     Caution  : Avoid aspirin in children/adolescents with viral fever.
+
+  2. COVID-19 [COV] - Score: 38% (LOW)
+     Category : respiratory | Base Acuity: clinic
+     Matched  : fever(maj), fatigue(maj), body_ache(maj), headache
+     Missing  : smell_loss(maj), cough(maj), sore_throat(maj), breath_short(maj)
+     Modifiers: 
+     Workup   : Rapid Antigen or RT-PCR swab; check oxygen saturation (SpO2) regularly.
+     Guidance : Isolate, rest, hydrate, and seek urgent care if SpO2 drops or breathing worsens.
+     Caution  : Avoid unverified steroids in mild early illness unless doctor prescribes.
+
+Excluded differentials (gate/threshold not met): 30
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T11  (Cholera_Dehydration_Emergency)
+Timestamp : 2026-12-05 13:06
+Patient   : Jamal_Hossain | Age: 40 | Sex: M | Pregnant: N
+Timeline  : Duration < 24 hours | Onset: sudden
+Risk Hx   : travel_endemic
+Positives : diarrhea, vomiting, thirst, dizziness, abdominal_pain, fatigue
+--------------------------------------------------------------------------
+TRIAGE LEVEL 1 -> LEVEL 1: IMMEDIATE EMERGENCY
+ACTION       -> Call emergency services or go to nearest Hospital ER immediately.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  [!] Diarrhea + vomiting + extreme thirst -> Severe dehydration risk, start ORS & ER.
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  [*] GASTRIC SAFETY: Avoid NSAID painkillers (ibuprofen/aspirin) that worsen GI bleeding.
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Cholera / Severe Dehydration [CHOL] - Score: 95% (HIGH)
+     Category : gi | Base Acuity: emergency
+     Matched  : diarrhea(req), thirst(req), vomiting(maj), dizziness(maj), abdominal_pain(maj), fatigue
+     Missing  : 
+     Modifiers: 
+     Workup   : Immediate hydration status exam, electrolytes, renal function, stool culture.
+     Guidance : Begin Oral Rehydration Solution (ORS) sips at once and go to hospital.
+     Caution  : Do not rely on anti-diarrheal pills alone when severe thirst/dizziness occur.
+
+  2. Food Poisoning [FOOD] - Score: 70% (MODERATE)
+     Category : gi | Base Acuity: clinic
+     Matched  : vomiting(req), diarrhea(req), abdominal_pain(maj), fatigue
+     Missing  : nausea(req)
+     Modifiers: Sudden onset (+8)
+     Workup   : Clinical hydration review; stool test only if bloody or > 48 hours.
+     Guidance : Small frequent ORS sips, bland diet (banana/rice); see doctor if blood/fever > 2d.
+     Caution  : Avoid loperamide if high fever or bloody stools are present.
+
+  3. Viral Gastroenteritis [GAST] - Score: 58% (MODERATE)
+     Category : gi | Base Acuity: clinic
+     Matched  : diarrhea(req), abdominal_pain(req), vomiting(maj), thirst, fatigue
+     Missing  : nausea(maj), fever(maj)
+     Modifiers: 
+     Workup   : Hydration check; stool electrolytes/microscopy if persistent.
+     Guidance : ORS hydration, rest, zinc/probiotics as advised; watch urine output closely.
+     Caution  : Avoid dairy, caffeine, and sugary sodas during acute diarrhea.
+
+Excluded differentials (gate/threshold not met): 28
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+
+==========================================================================
+  MEDCHECK CLINICAL TRIAGE & DIFFERENTIAL ASSESSMENT REPORT
+==========================================================================
+Case Ref  : T12  (Diabetes_Screening)
+Timestamp : 2026-12-05 13:06
+Patient   : Mizanur_Rahman | Age: 49 | Sex: M | Pregnant: N
+Timeline  : Duration > 14 days | Onset: gradual
+Risk Hx   : 
+Positives : thirst, urine_frequent, weight_loss, fatigue, dizziness
+--------------------------------------------------------------------------
+TRIAGE LEVEL 3 -> LEVEL 3: ROUTINE CLINIC (2-3 DAYS)
+ACTION       -> Schedule an outpatient clinic visit within 2-3 days if symptoms persist.
+--------------------------------------------------------------------------
+RED-FLAG CLINICAL ALERTS:
+  (None triggered)
+
+PATIENT SAFETY & MEDICATION PRECAUTIONS:
+  (None triggered)
+
+TOP DIFFERENTIAL CONSIDERATIONS (Weighted + Risk-Adjusted):
+  1. Diabetes Mellitus Screening [DIAB] - Score: 99% (HIGH)
+     Category : endocrine | Base Acuity: clinic
+     Matched  : thirst(req), urine_frequent(req), weight_loss(req), fatigue(maj), dizziness
+     Missing  : 
+     Modifiers: Duration>14d (+12)
+     Workup   : Fasting Blood Glucose, HbA1c, and urinalysis for glucose/ketones.
+     Guidance : Book prompt blood sugar testing; seek ER immediately if vomiting/confusion occurs.
+     Caution  : Do not start rapid fasting or unprescribed glucose pills before testing.
+
+Excluded differentials (gate/threshold not met): 30
+--------------------------------------------------------------------------
+CLINICAL NOTICE: Decision-support triage tool only. Confirm diagnosis
+with a licensed clinician, physical exam, and laboratory testing.
+==========================================================================
+

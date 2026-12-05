@@ -1,0 +1,149 @@
+# MEDCHECK Clinical Regression Suite (12 Cases)
+
+CASE T01 Cardiac_Emergency_ACS
+NAME Rahim_Uddin
+AGE 58
+SEX M
+PREGNANT N
+DURATION lt24h
+ONSET sudden
+RISK cardiac smoker hypertension
+YES chest_pain breath_short sweating nausea dizziness
+NO fever cough heartburn
+ENDCASE
+
+CASE T02 Bacterial_Meningitis_Emergency
+NAME Nadia_Islam
+AGE 19
+SEX F
+PREGNANT N
+DURATION lt24h
+ONSET sudden
+YES high_fever fever stiff_neck severe_headache headache eye_pain vomiting confusion
+NO cough diarrhea rash
+ENDCASE
+
+CASE T03 Severe_Dengue_Warning_Signs
+NAME Tanvir_Hasan
+AGE 26
+SEX M
+PREGNANT N
+DURATION d4_14
+ONSET gradual
+RISK travel_endemic
+YES high_fever fever eye_pain joint_pain body_ache rash bleeding abdominal_pain vomiting
+NO cough diarrhea jaundice
+ENDCASE
+
+CASE T04 Pulmonary_Tuberculosis
+NAME Karim_Mia
+AGE 42
+SEX M
+PREGNANT N
+DURATION gt14d
+ONSET gradual
+RISK smoker
+YES cough phlegm hemoptysis weight_loss night_sweats fever appetite_loss fatigue
+NO runny_nose sneezing diarrhea
+ENDCASE
+
+CASE T05 Malaria_Endemic
+NAME Sajib_Ahmed
+AGE 31
+SEX M
+PREGNANT N
+DURATION d1_3
+ONSET sudden
+RISK travel_endemic
+YES high_fever fever chills sweating headache body_ache nausea fatigue
+NO cough rash diarrhea
+ENDCASE
+
+CASE T06 COVID19_Anosmia
+NAME Farhana_Akter
+AGE 35
+SEX F
+PREGNANT N
+DURATION d1_3
+ONSET gradual
+YES fever cough smell_loss fatigue body_ache sore_throat headache
+NO rash diarrhea urine_burning
+ENDCASE
+
+CASE T07 Pyelonephritis_vs_UTI
+NAME Rina_Begum
+AGE 29
+SEX F
+PREGNANT N
+DURATION d1_3
+ONSET sudden
+YES fever high_fever flank_pain urine_burning urine_frequent chills nausea vomiting
+NO cough rash diarrhea
+ENDCASE
+
+CASE T08 Allergic_Rhinitis_Afebrile
+NAME Tariq_Mahmud
+AGE 24
+SEX M
+PREGNANT N
+DURATION gt14d
+ONSET gradual
+YES sneezing runny_nose red_eyes headache
+NO fever high_fever cough sore_throat body_ache
+ENDCASE
+
+CASE T09a Pregnancy_Obstetric_RedFlag
+NAME Sumaiya_Khan
+AGE 27
+SEX F
+PREGNANT Y
+DURATION d1_3
+ONSET sudden
+YES high_fever fever abdominal_pain urine_burning nausea
+NO cough rash diarrhea
+ENDCASE
+
+CASE T09b Pediatric_Tonsillitis_Safety
+NAME Arman_Ali
+AGE 12
+SEX M
+PREGNANT N
+DURATION d1_3
+ONSET gradual
+YES fever sore_throat appetite_loss headache body_ache fatigue
+NO rash cough diarrhea
+ENDCASE
+
+CASE T10 Nonspecific_Febrile_Gate
+NAME Samira_Roy
+AGE 28
+SEX F
+PREGNANT N
+DURATION lt24h
+ONSET gradual
+YES fever headache fatigue body_ache
+NO rash sore_throat stiff_neck chills cough abdominal_pain diarrhea urine_burning jaundice
+ENDCASE
+
+CASE T11 Cholera_Dehydration_Emergency
+NAME Jamal_Hossain
+AGE 40
+SEX M
+PREGNANT N
+DURATION lt24h
+ONSET sudden
+RISK travel_endemic
+YES diarrhea vomiting thirst dizziness abdominal_pain fatigue
+NO cough rash chest_pain
+ENDCASE
+
+CASE T12 Diabetes_Screening
+NAME Mizanur_Rahman
+AGE 49
+SEX M
+PREGNANT N
+DURATION gt14d
+ONSET gradual
+YES thirst urine_frequent weight_loss fatigue dizziness
+NO fever cough diarrhea rash
+ENDCASE

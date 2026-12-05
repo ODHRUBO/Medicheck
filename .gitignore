@@ -1,0 +1,28 @@
+# Office temporary lock files & local draft backup
+~$*
+*.tmp
+MEDCHECK_Presentation.pptx
+
+# Borland Turbo Prolog 2.0 intermediate build artifacts
+*.OBJ
+*.SYM
+*.BAK
+*.MAP
+
+# Runtime patient & custom KB databases and generated patient reports
+MEDPAT.DBA
+MEDKB.DBA
+RPT*.TXT
+
+# Generated DOSBox / batch runtime outputs
+stdout.txt
+stderr.txt
+captures/
+TESTS/_*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
