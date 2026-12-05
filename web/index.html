@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDCHECK 2.0 — Clinical Triage &amp; Differential Expert System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 4v16M4 12h16" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">MEDCHECK <span class="ver-tag">2.0</span></div>
+          <div class="brand-sub">Clinical Triage &amp; Differential Decision Support</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="triage" role="tab">Triage Assessment</button>
+        <button class="nav-tab" data-tab="records" role="tab">Patient Registry <span id="rec-count-badge" class="pill-count">0</span></button>
+        <button class="nav-tab" data-tab="kb" role="tab">Knowledge Base <span id="kb-count-badge" class="pill-count">32</span></button>
+      </nav>
+
+      <div class="engine-status" id="engine-status" title="Compiled Borland Turbo Prolog 2.0 Engine">
+        <span class="dot"></span>
+        <span id="engine-status-text">Turbo Prolog 2.0 Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: TRIAGE ASSESSMENT ==================== -->
+    <section id="tab-triage" class="tab-panel active">
+      <div class="stepper no-print" id="stepper">
+        <div class="step active" data-step="1"><span class="step-num">1</span> Patient Context &amp; Focus</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="step-num">2</span> Focused Interview (10–15 Qs)</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="step-num">3</span> Clinical Triage Report</div>
+      </div>
+
+      <!-- STAGE 1: INTAKE & FOCUS -->
+      <div id="stage-1" class="stage active">
+        <div class="demo-bar">
+          <span class="demo-label">Quick Clinical Presets (Evaluate via Turbo Prolog):</span>
+          <div class="demo-chips">
+            <button class="chip-btn" data-preset="acs">Cardiac Chest Pain</button>
+            <button class="chip-btn" data-preset="dengue">Severe Dengue</button>
+            <button class="chip-btn" data-preset="tb">Chronic Cough (TB)</button>
+            <button class="chip-btn" data-preset="pyelo">Flank Pain &amp; Fever</button>
+            <button class="chip-btn" data-preset="allergy">Afebrile Allergic Rhinitis</button>
+          </div>
+        </div>
+
+        <div class="intake-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>Patient Demographics &amp; History</h2>
+              <span class="subtle">Used for age, pregnancy, and comorbidity risk scoring</span>
+            </div>
+            <div class="form-grid">
+              <label class="field span-2">
+                <span>Patient Name / Identifier</span>
+                <input type="text" id="pat-name" placeholder="e.g. Amina Rahman" value="Patient" maxlength="40" />
+              </label>
+
+              <label class="field">
+                <span>Age (Years)</span>
+                <input type="number" id="pat-age" min="0" max="120" value="30" />
+              </label>
+
+              <div class="field">
+                <span>Biological Sex</span>
+                <div class="seg-group" id="sex-group">
+                  <button type="button" class="seg-btn active" data-val="M">Male</button>
+                  <button type="button" class="seg-btn" data-val="F">Female</button>
+                </div>
+              </div>
+
+              <div class="field span-2 hidden" id="preg-field">
+                <span>Currently Pregnant?</span>
+                <div class="seg-group" id="preg-group">
+                  <button type="button" class="seg-btn active" data-val="N">No</button>
+                  <button type="button" class="seg-btn" data-val="Y">Yes (Enables OB Safety Rules)</button>
+                </div>
+              </div>
+
+              <div class="field span-2">
+                <span>Symptom Duration</span>
+                <div class="seg-group" id="dur-group">
+                  <button type="button" class="seg-btn" data-val="lt24h">&lt; 24 hrs</button>
+                  <button type="button" class="seg-btn active" data-val="d1_3">1–3 days</button>
+                  <button type="button" class="seg-btn" data-val="d4_14">4–14 days</button>
+                  <button type="button" class="seg-btn" data-val="gt14d">&gt; 14 days</button>
+                </div>
+              </div>
+
+              <div class="field span-2">
+                <span>Symptom Onset</span>
+                <div class="seg-group" id="onset-group">
+                  <button type="button" class="seg-btn" data-val="sudden">Sudden (Hours)</button>
+                  <button type="button" class="seg-btn active" data-val="gradual">Gradual (Days)</button>
+                </div>
+              </div>
+
+              <div class="field span-2">
+                <span>Known Risk Factors / Exposures</span>
+                <div class="risk-pills" id="risk-pills">
+                  <button type="button" class="toggle-pill" data-risk="asthma">Asthma / COPD</button>
+                  <button type="button" class="toggle-pill" data-risk="cardiac">Heart Disease</button>
+                  <button type="button" class="toggle-pill" data-risk="hypertension">High BP</button>
+                  <button type="button" class="toggle-pill" data-risk="diabetes">Diabetes</button>
+                  <button type="button" class="toggle-pill" data-risk="smoker">Smoker</button>
+                  <button type="button" class="toggle-pill" data-risk="travel_endemic">Endemic / Mosquito Exposure</button>
+                  <button type="button" class="toggle-pill" data-risk="immunocomp">Low Immunity</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="save-record-chk" checked />
+              <span>Save completed consultation to Turbo Prolog registry (<code>MEDPAT.DBA</code>)</span>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Primary Symptom Focus Area</h2>
+              <span class="subtle">Select 1 or more areas so MEDCHECK asks 10–15 targeted disease-criteria questions</span>
+            </div>
+            <div class="focus-grid" id="focus-grid"></div>
+            <div class="stage-actions">
+              <button type="button" id="btn-start-interview" class="btn btn-primary btn-lg">
+                Start Focused Interview (10–15 Qs) &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 2: ADAPTIVE 10-15 QUESTION WIZARD -->
+      <div id="stage-2" class="stage">
+        <div class="wizard-shell card">
+          <div class="wizard-top">
+            <div class="wizard-meta">
+              <span class="tag-phase" id="q-phase-tag">FOCUSED SCREENER</span>
+              <span class="tag-system" id="q-system-tag">general</span>
+            </div>
+            <div class="q-counter" id="q-counter">Question 1 of max 15</div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="q-progress-fill" style="width: 6%"></div>
+          </div>
+
+          <div class="q-body">
+            <h2 class="q-prompt" id="q-prompt">Loading clinical question...</h2>
+
+            <div class="answer-buttons">
+              <button type="button" class="ans-btn ans-yes" data-ans="yes">
+                <span class="ans-key">Y</span> Yes, I have this
+              </button>
+              <button type="button" class="ans-btn ans-no" data-ans="no">
+                <span class="ans-key">N</span> No
+              </button>
+              <button type="button" class="ans-btn ans-unk" data-ans="unk">
+                <span class="ans-key">U</span> Unsure
+              </button>
+            </div>
+
+            <div class="wizard-tools">
+              <button type="button" class="btn btn-ghost" id="btn-why-toggle">
+                <span class="kbd">?</span> Why is MEDCHECK asking this?
+              </button>
+              <div class="wizard-right-tools">
+                <button type="button" class="btn btn-ghost" id="btn-undo-q" disabled>&larr; Undo Last</button>
+                <button type="button" class="btn btn-outline" id="btn-finish-early">
+                  <span class="kbd">Q</span> Finish &amp; Analyze Now
+                </button>
+              </div>
+            </div>
+
+            <div class="why-drawer hidden" id="why-drawer">
+              <div class="why-title">Clinical Reasoning Context</div>
+              <p id="why-hint"></p>
+              <p class="why-role" id="why-role"></p>
+              <div class="why-conds" id="why-conds"></div>
+            </div>
+          </div>
+
+          <div class="pos-strip">
+            <span class="pos-label">Positive signs recorded:</span>
+            <div class="pos-chips" id="pos-chips"><span class="muted">None yet</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: EVALUATION RESULTS -->
+      <div id="stage-3" class="stage">
+        <div id="eval-loading" class="card loading-card hidden">
+          <div class="spinner"></div>
+          <h3>Evaluating in Borland Turbo Prolog 2.0...</h3>
+          <p>Running weighted hallmark scoring, clinical gate checks, and emergency triage rules via <code>MEDCHECK.EXE</code>.</p>
+        </div>
+
+        <div id="eval-content" class="hidden">
+          <div class="triage-banner" id="res-triage-banner">
+            <div class="triage-main">
+              <span class="triage-kicker" id="res-triage-kicker">TRIAGE LEVEL</span>
+              <h2 id="res-triage-label">LEVEL 4</h2>
+              <p id="res-triage-action"></p>
+            </div>
+            <div class="triage-meta">
+              <div id="res-record-badge" class="record-pill hidden"></div>
+              <div class="res-actions no-print">
+                <button type="button" class="btn btn-outline" id="btn-print-report">Print Report</button>
+                <button type="button" class="btn btn-primary" id="btn-new-check">New Assessment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="patient-strip card">
+            <div id="res-patient-summary"></div>
+          </div>
+
+          <div class="alerts-grid">
+            <div class="card alert-box alert-red">
+              <h3>Red-Flag Clinical Alerts</h3>
+              <ul id="res-red-flags"></ul>
+            </div>
+            <div class="card alert-box alert-amber">
+              <h3>Patient Safety &amp; Medication Precautions</h3>
+              <ul id="res-safety-alerts"></ul>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Top Weighted Differential Considerations</h2>
+            <span class="subtle" id="res-excluded-note"></span>
+          </div>
+          <div id="res-differentials" class="diff-list"></div>
+
+          <div class="card raw-card no-print">
+            <button type="button" class="btn btn-ghost" id="btn-toggle-raw">Show Raw Turbo Prolog 2.0 Report Output</button>
+            <pre id="res-raw-report" class="raw-pre hidden"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PATIENT REGISTRY ==================== -->
+    <section id="tab-records" class="tab-panel">
+      <div class="card">
+        <div class="card-head row-between">
+          <div>
+            <h2>Patient Consultation Registry (<code>MEDPAT.DBA</code>)</h2>
+            <span class="subtle">Shared across both the Web UI and DOSBox TUI</span>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="rec-search" placeholder="Search patient, condition, or triage..." />
+            <button type="button" class="btn btn-outline" id="btn-refresh-records">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date / Time</th>
+                <th>Patient</th>
+                <th>Triage</th>
+                <th>Primary Consideration</th>
+                <th>Symptoms</th>
+                <th class="no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KNOWLEDGE BASE ==================== -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="card">
+        <div class="card-head row-between">
+          <div>
+            <h2>Turbo Prolog Clinical Knowledge Base</h2>
+            <span class="subtle">Loaded dynamically from <code>MEDCHECK.EXE -exportkb</code></span>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="kb-search" placeholder="Filter by disease, symptom (e.g. rash), or code..." />
+            <select id="kb-acuity-filter">
+              <option value="all">All Acuities</option>
+              <option value="emergency">Emergency</option>
+              <option value="urgent">Urgent</option>
+              <option value="clinic">Clinic</option>
+              <option value="selfcare">Self-Care</option>
+            </select>
+          </div>
+        </div>
+        <div id="kb-list" class="kb-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MEDCHECK 2.0 &bull; Decision-support triage prototype powered by Borland Turbo Prolog 2.0. Always confirm diagnoses with a licensed clinician and diagnostic testing.
+  </footer>
+
+  <!-- EARLY EMERGENCY MODAL -->
+  <div id="emerg-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-emerg">
+      <div class="modal-badge">IMMEDIATE RED-FLAG ALERT</div>
+      <h3 id="emerg-modal-msg"></h3>
+      <p>Based on symptoms reported so far, MEDCHECK detected an urgent red-flag pattern.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btn-emerg-jump">View Emergency Triage Report Now</button>
+        <button type="button" class="btn btn-outline" id="btn-emerg-continue">Continue Remaining Questions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECORD REPORT MODAL -->
+  <div id="report-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="card-head row-between">
+        <h3 id="modal-rpt-title">Archived Report</h3>
+        <button type="button" class="btn btn-ghost" id="btn-close-rpt">Close</button>
+      </div>
+      <pre id="modal-rpt-body" class="raw-pre"></pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

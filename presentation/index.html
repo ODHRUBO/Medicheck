@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDCHECK 2.0 — Interactive Clinical Presentation</title>
+  <link rel="stylesheet" href="/pres-static/styles.css" onerror="this.onerror=null;this.href='styles.css'" />
+</head>
+<body>
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide active" data-slide="1" data-title="MEDCHECK 2.0 Overview">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">Borland Turbo Prolog 2.0 &bull; Modern Clinical Stack</span>
+          <h1 class="slide-title">MEDCHECK 2.0</h1>
+          <p class="slide-sub">Focused Clinical Triage &amp; Differential Decision-Support System</p>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="cta-btn cta-primary" data-jump="10">&#9654; Watch 30s Stream</button>
+          <button type="button" class="cta-btn cta-secondary" data-jump="11">Live Triage Sandbox</button>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="visual-frame">
+          <img src="/pres-static/assets/slide_hero.jpg" onerror="this.onerror=null;this.src='assets/slide_hero.jpg'" alt="MEDCHECK Hero Illustration" />
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-val">42</div><div class="kpi-lbl">Structured Clinical Symptoms</div></div>
+          <div class="kpi-card"><div class="kpi-val">32</div><div class="kpi-lbl">Evidence-Weighted Diseases</div></div>
+          <div class="kpi-card"><div class="kpi-val">10–15 Q</div><div class="kpi-lbl">Targeted Interview Cap</div></div>
+          <div class="kpi-card"><div class="kpi-val">13 / 13</div><div class="kpi-lbl">Clinical Regression Pass</div></div>
+        </div>
+        <div class="course-strip">
+          <div class="course-pill"><span class="course-lbl">Presented By</span><strong>Omar Faruk &bull; ID: 23701071</strong></div>
+          <div class="course-pill"><span class="course-lbl">Course</span><strong>PROLOG Lab Project</strong></div>
+          <div class="course-pill"><span class="course-lbl">Course Teacher</span><strong>Dr. Mohammad Shahadat Hossain</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -> CLINICAL FOCUS -->
+    <section class="slide" data-slide="2" data-title="Exhaustive vs Focused Screening">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">02 &bull; Clinical Motivation</span>
+          <h1 class="slide-title">From 42 Exhaustive Prompts to 10–15 Targeted Questions</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="split-grid">
+          <div class="visual-frame">
+            <img src="/pres-static/assets/slide_problem.jpg" onerror="this.onerror=null;this.src='assets/slide_problem.jpg'" alt="Problem Comparison Visual" />
+          </div>
+          <div class="side-panel">
+            <div class="pill-bar" id="s2-mode-pills">
+              <button type="button" class="ipill" data-mode="old">Legacy Exhaustive (42 Qs)</button>
+              <button type="button" class="ipill active" data-mode="new">Focused Criteria (10–15 Qs)</button>
+            </div>
+            <div class="info-card" id="s2-detail-card">
+              <h3>Criteria-Driven Clinical Funnel</h3>
+              <p>Patient focus + red flags select only active <code>req</code> &amp; <code>maj</code> disease criteria, cutting interview burden by <strong>64–74%</strong> while preserving emergency sensitivity.</p>
+              <div class="chip-list">
+                <span class="chip req">Focus Cluster 0–7</span>
+                <span class="chip">Active Rule-In / Out</span>
+                <span class="chip green">Hard Max 15 Qs</span>
+              </div>
+            </div>
+            <div class="kpi-row two">
+              <div class="kpi-card"><div class="kpi-val" id="s2-q-num">10–15</div><div class="kpi-lbl">Questions Per Consult</div></div>
+              <div class="kpi-card"><div class="kpi-val" id="s2-drop">-70%</div><div class="kpi-lbl">Interview Fatigue</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MULTI-MODULE TURBO PROLOG ARCHITECTURE -->
+    <section class="slide" data-slide="3" data-title="Multi-Module Prolog Architecture">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">03 &bull; System Architecture</span>
+          <h1 class="slide-title">5 Compiled Turbo Prolog Modules &rarr; Web &amp; Video Stack</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="visual-frame">
+          <img src="/pres-static/assets/slide_arch.png" onerror="this.onerror=null;this.src='assets/slide_arch.png'" alt="MEDCHECK Architecture" />
+        </div>
+        <div class="pill-bar" id="s3-mod-pills">
+          <button type="button" class="ipill active" data-mod="MEDDOMS">MEDDOMS.PRO</button>
+          <button type="button" class="ipill" data-mod="MEDKB">MEDKB.PRO</button>
+          <button type="button" class="ipill" data-mod="MEDENG">MEDENG.PRO</button>
+          <button type="button" class="ipill" data-mod="MEDREC">MEDREC.PRO</button>
+          <button type="button" class="ipill" data-mod="MEDUI">MEDUI.PRO</button>
+        </div>
+        <div class="info-card" id="s3-mod-info">
+          <h3>MEDDOMS.PRO &mdash; Shared Domains &amp; Persistent Schemas</h3>
+          <p>Defines global predicates, symptom tokens, weighted criteria structures, and <code>kb</code> / <code>patdb</code> dynamic databases across modules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: KNOWLEDGE BASE WHEEL -->
+    <section class="slide" data-slide="4" data-title="32 Diseases x 42 Symptoms KB">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">04 &bull; Clinical Knowledge Base</span>
+          <h1 class="slide-title">32 Conditions Across 7 Organ &amp; Triage Systems</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="split-grid equal">
+          <div class="visual-frame">
+            <img src="/pres-static/assets/slide_kb.jpg" onerror="this.onerror=null;this.src='assets/slide_kb.jpg'" alt="Clinical Systems Wheel" />
+          </div>
+          <div class="side-panel">
+            <div class="pill-bar" id="s4-sys-pills">
+              <button type="button" class="ipill active" data-sys="cardiac">Cardiac</button>
+              <button type="button" class="ipill" data-sys="respiratory">Respiratory</button>
+              <button type="button" class="ipill" data-sys="fever">Vector / Fever</button>
+              <button type="button" class="ipill" data-sys="neuro">Neuro</button>
+              <button type="button" class="ipill" data-sys="gi">GI / Hepatic</button>
+              <button type="button" class="ipill" data-sys="urinary">Urinary / Endo</button>
+            </div>
+            <div class="info-card" id="s4-sys-card">
+              <h3>Cardiac Emergency &amp; Vascular Cluster</h3>
+              <p>Anchored by chest pressure, dyspnea, diaphoresis, syncope, and hypertension/cardiac modifiers.</p>
+              <div class="chip-list">
+                <span class="chip red">ACS Heart Emergency [L1]</span>
+                <span class="chip amber">Arrhythmia / HTN [L2]</span>
+                <span class="chip">Anemia / Fatigue [L3]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 10-15 QUESTION FOCUS ENGINE -->
+    <section class="slide" data-slide="5" data-title="10-15 Q Criteria Engine">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">05 &bull; Adaptive Question Selection</span>
+          <h1 class="slide-title">Disease-Criteria Interview Engine (Hard Cap: 15 Qs)</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="visual-frame">
+          <img src="/pres-static/assets/slide_focus.png" onerror="this.onerror=null;this.src='assets/slide_focus.png'" alt="Focused Interview Pipeline" />
+        </div>
+        <div class="pill-bar" id="s5-focus-pills">
+          <button type="button" class="ipill active" data-focus="focus_card">Chest &amp; Heart</button>
+          <button type="button" class="ipill" data-focus="focus_resp">Cough &amp; Throat</button>
+          <button type="button" class="ipill" data-focus="focus_fever">Fever &amp; Vector</button>
+          <button type="button" class="ipill" data-focus="focus_gi">Stomach &amp; Liver</button>
+          <button type="button" class="ipill" data-focus="focus_uri">Urinary &amp; Thirst</button>
+        </div>
+        <div class="info-card" id="s5-focus-card">
+          <h3>Active [req] &amp; [maj] Screening &mdash; Chest &amp; Heart</h3>
+          <div class="chip-list">
+            <span class="chip req">chest_pain (req)</span>
+            <span class="chip req">breath_short (maj)</span>
+            <span class="chip">sweating (maj)</span>
+            <span class="chip">palpitations (req)</span>
+            <span class="chip">dizziness (maj)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WEIGHTED EVIDENCE & GATE RULES -->
+    <section class="slide" data-slide="6" data-title="Weighted Scoring & Gate Filter">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">06 &bull; Inference &amp; Exclusion</span>
+          <h1 class="slide-title">Weighted Criteria, Hallmark Penalties &amp; Gate Rules</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="split-grid">
+          <div class="visual-frame">
+            <img src="/pres-static/assets/slide_scoring.png" onerror="this.onerror=null;this.src='assets/slide_scoring.png'" alt="Weighted Scoring Chart" />
+          </div>
+          <div class="side-panel">
+            <div class="pill-bar" id="s6-band-pills">
+              <button type="button" class="ipill active" data-band="high">HIGH (&ge;75%)</button>
+              <button type="button" class="ipill" data-band="mod">MODERATE (&ge;52%)</button>
+              <button type="button" class="ipill" data-band="pen">Hallmark Penalty</button>
+              <button type="button" class="ipill" data-band="gate">Gate Rule-Out</button>
+            </div>
+            <div class="info-card" id="s6-band-card">
+              <h3>HIGH Confidence Differential</h3>
+              <p>Requires weighted score <strong>&ge; 75%</strong> plus <strong>every</strong> required hallmark (<code>req</code>) confirmed positive, adjusted for age, pregnancy, and risk factors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 4-LEVEL TRIAGE & 8 SAFETY ALERTS -->
+    <section class="slide" data-slide="7" data-title="Triage Tiers & Drug Safety">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">07 &bull; Clinical Safety Guardrails</span>
+          <h1 class="slide-title">4-Level Acuity Triage &amp; 8 Medication Contraindications</h1>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="split-grid equal">
+          <div class="visual-frame">
+            <img src="/pres-static/assets/slide_triage.jpg" onerror="this.onerror=null;this.src='assets/slide_triage.jpg'" alt="Triage Shield & Drug Safety" />
+          </div>
+          <div class="side-panel">
+            <div class="triage-mini-grid" id="s7-tiers">
+              <button type="button" class="triage-tile l1 active" data-tier="l1"><strong>LEVEL 1</strong><br /><small>Immediate ER</small></button>
+              <button type="button" class="triage-tile l2" data-tier="l2"><strong>LEVEL 2</strong><br /><small>Urgent 24h</small></button>
+              <button type="button" class="triage-tile l3" data-tier="l3"><strong>LEVEL 3</strong><br /><small>Outpatient</small></button>
+              <button type="button" class="triage-tile l4" data-tier="l4"><strong>LEVEL 4</strong><br /><small>Self-Care</small></button>
+            </div>
+            <div class="info-card" id="s7-detail">
+              <h3>LEVEL 1 &mdash; Immediate Hospital Emergency</h3>
+              <p>Triggered by ACS chest pain, meningitis neck stiffness, dengue bleeding, or pregnant UTI emergency.</p>
+              <div class="chip-list">
+                <span class="chip red">No Aspirin/NSAIDs in Dengue</span>
+                <span class="chip amber">Avoid Decongestants in Cardiac/HTN</span>
+                <span class="chip">Pregnancy OB Safe Guard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: DOSBOX TUI SHOWCASE -->
+    <section class="slide dark-slide" data-slide="8" data-title="Borland Turbo Prolog DOS TUI">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">08 &bull; Native 16-Bit DOS Kernel</span>
+          <h1 class="slide-title">Authentic Turbo Prolog 2.0 4-Window Workstation</h1>
+        </div>
+        <div class="pill-bar" id="s8-dos-tabs">
+          <button type="button" class="ipill active" data-img="dos_tui_main.png">Workstation Menu</button>
+          <button type="button" class="ipill" data-img="dos_tui_report.png">Batch ACS Output</button>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="visual-frame">
+          <img id="s8-dos-img" src="/pres-static/assets/dos_tui_main.png" onerror="this.onerror=null;this.src='assets/dos_tui_main.png'" alt="DOSBox MEDCHECK TUI" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MODERN WEB UI -->
+    <section class="slide" data-slide="9" data-title="Modern FastAPI Web UI">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">09 &bull; Web Application Bridge</span>
+          <h1 class="slide-title">Modern Clinical Web UI Backed by MEDCHECK.EXE</h1>
+        </div>
+        <div class="pill-bar" id="s9-web-tabs">
+          <button type="button" class="ipill active" data-img="web_intake.png">1. Intake &amp; Focus</button>
+          <button type="button" class="ipill" data-img="web_wizard.png">2. 10–15 Q Wizard</button>
+          <button type="button" class="ipill" data-img="web_results.png">3. Live Triage Report</button>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="visual-frame">
+          <img id="s9-web-img" src="/pres-static/assets/web_intake.png" onerror="this.onerror=null;this.src='assets/web_intake.png'" alt="MEDCHECK Web UI" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 30-SECOND STREAMING VIDEO DEMO -->
+    <section class="slide dark-slide" data-slide="10" data-title="30s HD Video Streaming Demo">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">10 &bull; HTTP 206 Byte-Range Streaming</span>
+          <h1 class="slide-title">30-Second Walkthrough Video Stream</h1>
+        </div>
+        <div class="stream-badge" id="stream-telemetry">
+          <span class="stream-dot"></span>
+          <span id="stream-status-txt">Ready &bull; /api/video/demo.mp4 (206 Range)</span>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="video-stage">
+          <div class="video-wrap">
+            <video id="demo-video" controls preload="metadata" playsinline>
+              <source id="demo-video-src" src="/api/video/demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-controls-bar">
+            <div class="pill-bar" id="video-chapters">
+              <button type="button" class="ipill active" data-seek="0">00s Intake</button>
+              <button type="button" class="ipill" data-seek="6">06s DOS Kernel</button>
+              <button type="button" class="ipill" data-seek="12">12s 10–15 Q</button>
+              <button type="button" class="ipill" data-seek="18">18s Triage</button>
+              <button type="button" class="ipill" data-seek="24">24s 13/13 Stack</button>
+            </div>
+            <div class="pill-bar">
+              <button type="button" class="ipill" id="btn-vid-play">&#9654; Play / Pause</button>
+              <button type="button" class="ipill" id="btn-vid-speed">1.0x</button>
+              <button type="button" class="ipill" id="btn-probe-206">Probe HTTP 206</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: LIVE INTERACTIVE SANDBOX -->
+    <section class="slide" data-slide="11" data-title="Live Turbo Prolog Sandbox">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">11 &bull; Live Interactive Engine</span>
+          <h1 class="slide-title">Run Real MEDCHECK.EXE Evaluation From This Slide</h1>
+        </div>
+        <div class="pill-bar" id="s11-presets">
+          <button type="button" class="ipill active" data-preset="acs">Chest Pain (ACS)</button>
+          <button type="button" class="ipill" data-preset="dengue">Severe Dengue</button>
+          <button type="button" class="ipill" data-preset="tb">Chronic Cough (TB)</button>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="sandbox-grid">
+          <div class="sandbox-box">
+            <div class="sb-inputs">
+              <label>Age <input type="number" id="sb-age" value="58" min="1" max="115" /></label>
+              <label>Sex
+                <select id="sb-sex"><option value="M">M</option><option value="F">F</option></select>
+              </label>
+              <label>Duration
+                <select id="sb-dur">
+                  <option value="lt24h">&lt; 24h</option>
+                  <option value="d1_3">1–3d</option>
+                  <option value="d4_14">4–14d</option>
+                  <option value="gt14d">&gt; 14d</option>
+                </select>
+              </label>
+            </div>
+            <strong style="font-size:13px;">Active Positive Symptoms (Click to Toggle):</strong>
+            <div class="sym-toggle-grid" id="sb-sym-grid"></div>
+            <div class="cta-row" style="margin-top:auto;">
+              <button type="button" class="cta-btn cta-primary" id="btn-sb-run">Evaluate via Turbo Prolog &rarr;</button>
+              <span id="sb-status" style="font-size:12px;color:var(--slate);font-weight:600;"></span>
+            </div>
+          </div>
+
+          <div class="sandbox-box" id="sb-output-box">
+            <div class="result-banner l1" id="sb-banner">
+              <span id="sb-triage-lvl">READY TO EVALUATE</span>
+              <span id="sb-top-score" style="font-size:14px;">Click Evaluate &rarr;</span>
+            </div>
+            <div id="sb-diffs"></div>
+            <div class="info-card" style="margin-top:auto;padding:12px 14px;">
+              <h3>Clinical Alerts &amp; Safety</h3>
+              <p id="sb-alerts" style="font-size:13px;">Select a preset or symptom combination and click Evaluate to invoke <code>MEDCHECK.EXE -batchlog</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: VERIFICATION & LAUNCH SUMMARY -->
+    <section class="slide" data-slide="12" data-title="Verification & Launch Hub">
+      <div class="slide-top">
+        <div>
+          <span class="eyebrow">12 &bull; Automated Verification</span>
+          <h1 class="slide-title">13 / 13 Clinical Tests Passed &bull; Ready to Launch</h1>
+        </div>
+        <div class="cta-row">
+          <a class="cta-btn cta-primary" href="/" target="_blank">Open Full Web UI &nearr;</a>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="split-grid">
+          <div class="visual-frame">
+            <img src="/pres-static/assets/slide_verify.png" onerror="this.onerror=null;this.src='assets/slide_verify.png'" alt="Verification Chart" />
+          </div>
+          <div class="side-panel">
+            <div class="cmd-box"><span>DOSBox TUI</span><code>RUN_MEDCHECK.BAT</code></div>
+            <div class="cmd-box"><span>Modern Web UI</span><code>RUN_WEB_UI.BAT</code></div>
+            <div class="cmd-box"><span>Slide Deck + Stream</span><code>RUN_PRESENTATION.BAT</code></div>
+            <div class="info-card">
+              <h3>End-to-End Automated Suites</h3>
+              <div class="chip-list">
+                <span class="chip green">verify_batch.py: 13/13 PASS</span>
+                <span class="chip req">test_web_api.py: E2E PASS</span>
+                <span class="chip">HTTP 206 MP4 Streaming</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Navigation Dock -->
+  <nav class="deck-dock" aria-label="Slide Navigation">
+    <button type="button" class="dock-btn" id="btn-prev">&larr; Prev</button>
+    <span class="dock-counter" id="slide-counter">01 / 12</span>
+    <div class="dot-strip" id="dot-strip"></div>
+    <button type="button" class="dock-btn" id="btn-next">Next &rarr;</button>
+    <button type="button" class="dock-btn" id="btn-overview" title="Slide Grid (G)">Grid</button>
+    <button type="button" class="dock-btn" id="btn-fullscreen" title="Fullscreen (F)">&#x26F6;</button>
+  </nav>
+
+  <!-- Slide Grid Modal -->
+  <div class="overview-modal hidden" id="overview-modal">
+    <div class="overview-head">
+      <h2>MEDCHECK 2.0 &mdash; 12-Slide Overview</h2>
+      <button type="button" class="dock-btn" id="btn-close-overview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script src="/pres-static/app.js" onerror="this.onerror=null;this.src='app.js'"></script>
+</body>
+</html>
